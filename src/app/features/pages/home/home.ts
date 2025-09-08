@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
 export class Home {
-  strUser = localStorage.getItem('user');
-  user = this.strUser ? JSON.parse(this.strUser) : null;
+
 }

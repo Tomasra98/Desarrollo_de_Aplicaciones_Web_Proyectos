@@ -6,18 +6,15 @@ import { Home } from './features/pages/home/home';
 export const routes: Routes = [
     {
         path:"",
-        component:Login,
-        pathMatch:"full"
+        component:Login
     },
     {
         path:"sign-up",
-        component:SignUp,
-        pathMatch:"full"
+        component:SignUp
     },
     {
         path:"home",
-        component:Home,
-        pathMatch:"full"
+        component:Home
     },
     {
         path:"**",

@@ -1,62 +1,47 @@
-import { Component, Inject, inject } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import Swal from 'sweetalert2';
+import { Component, inject } from "@angular/core";
+import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
+import { Router, RouterLink } from "@angular/router";
+import { Auth } from "../../../shared/services/auth";
+import { User } from "../../../shared/interfaces/user";
+import Swal from 'sweetalert2'
 
 @Component({
-  selector: 'app-login',
-  imports: [RouterLink, ReactiveFormsModule],
-  templateUrl: './login.html',
-  styleUrl: './login.css'
+    selector: 'app-login',
+    imports: [RouterLink, ReactiveFormsModule],
+    templateUrl: './login.html',
+    styleUrl: './login.css'
 })
 export class Login {
-  fb = inject(FormBuilder);
-  router = inject(Router);
 
-  loginForm = this.fb.group({
-    username: ['', [Validators.required]],
-    password: ['', [Validators.required]],
-  });
-  
-  
-  onLogin() {
-  if (!this.loginForm.valid) {
-    Swal.fire({
-      icon: 'error',
-      title: 'Oops...',
-      text: 'Complete los campos',
-    });
-    return;
-  }
 
-  const user = this.loginForm.value;
+    fb = inject(FormBuilder);
+    router = inject(Router);
+    authService = inject(Auth);
 
-  // 1. Buscar usuario en localStorage
-  const strUser = localStorage.getItem(user.username!);
+    loginForm = this.fb.group({
+        username: ['', [Validators.required]],
+        password: ['', [Validators.required, Validators.minLength(4)]]
+    })
 
-  if (!strUser) {
-    Swal.fire({
-      icon: 'error',
-      title: 'Oops...',
-      text: 'Usuario no encontrado',
-    });
-    return;
-  }
 
-  // 2. Parsear el usuario guardado
-  const parsedUser = JSON.parse(strUser);
+    onLogin() {
+        if (!this.loginForm.valid) {
+            Swal.fire({
+                title: "Recórcholis!",
+                text: "El formulario no es valido",
+                icon: "error"
+            });
+            return;
+        }
+        let user = this.loginForm.value as User;
 
-  // 3. Validar contraseña
-  if (parsedUser.password !== user.password) {
-    Swal.fire({
-      icon: 'error',
-      title: 'Oops...',
-      text: 'Contraseña incorrecta',
-    });
-    return;
-  }
+        let response = this.authService.login(user);
+        if (response.success) {
+            this.router.navigate(['home'])
+            return;
+        }
+        alert(response.message);
 
-  localStorage.setItem('user', JSON.stringify(user.username));
-  this.router.navigate(['/home']);
-}
+    }
+
 }

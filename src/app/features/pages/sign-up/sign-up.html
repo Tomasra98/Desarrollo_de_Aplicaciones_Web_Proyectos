@@ -3,15 +3,15 @@
         <h2>{{title}}</h2>
         <form [formGroup]="signUpForm">
             <label>Nombre de usuario</label>
-            <input type="text" id="username" formControlName="username" />
+            <input type="text" id="username" formControlName="username"/>
             <label>Email</label>
-            <input type="text" id="email" formControlName="email"/>
+            <input type="text" id="email" formControlName="email" />
             <label>Contraseña</label>
-            <input type="password" id="password" placeholder="Ingrese contraseña" formControlName="password"/>
+            <input type="password" id="password" formControlName="password" placeholder="Ingrese contraseña" />
             <label>Confirmar contraseña</label>
-            <input type="password" id="rePassword" placeholder="Confirme contraseña" formControlName="rePassword"/>
+            <input type="password" id="rePassword" formControlName="rePassword" placeholder="Confirme contraseña" />
         </form>
         <a class="primary" (click)="onSignUp()">Crear usuario</a>
-        <a class="secondary" routerLink="ruta">Regresar</a>
+        <a class="secondary" routerLink="">Regresar</a>
     </section>
 </main>
