@@ -1,0 +1,165 @@
+<div class="app-container">
+  <header>
+    <h1>{{ title() }}</h1>
+    <p>Ejemplos de cada método del ciclo de vida de Angular</p>
+  </header>
+
+  <nav class="tab-navigation">
+    <ul>
+      <li [class.active]="activeTab === 'on-init-destroy'">
+        <button (click)="setActiveTab('on-init-destroy')">OnInit/OnDestroy</button>
+      </li>
+      <li [class.active]="activeTab === 'do-check'">
+        <button (click)="setActiveTab('do-check')">DoCheck</button>
+      </li>
+      <li [class.active]="activeTab === 'on-changes'">
+        <button (click)="setActiveTab('on-changes')">OnChanges</button>
+      </li>
+      <li [class.active]="activeTab === 'after-content'">
+        <button (click)="setActiveTab('after-content')">AfterContent</button>
+      </li>
+      <li [class.active]="activeTab === 'after-view'">
+        <button (click)="setActiveTab('after-view')">AfterView</button>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="content">
+    <div *ngIf="activeTab === 'on-init-destroy'">
+      <h2>OnInit y OnDestroy</h2>
+      <p>
+        <strong>ngOnInit:</strong> Se ejecuta una vez que Angular ha inicializado todas las propiedades vinculadas por datos del componente.
+        <br>
+        <strong>ngOnDestroy:</strong> Se ejecuta justo antes de que Angular destruya el componente.
+      </p>
+      <app-on-init-destroy></app-on-init-destroy>
+    </div>
+
+    <div *ngIf="activeTab === 'do-check'">
+      <h2>DoCheck</h2>
+      <p>
+        <strong>ngDoCheck:</strong> Se ejecuta durante cada ciclo de detección de cambios de Angular, permitiendo realizar verificaciones personalizadas.
+      </p>
+      <app-do-check></app-do-check>
+    </div>
+
+    <div *ngIf="activeTab === 'on-changes'">
+      <h2>OnChanges</h2>
+      <p>
+        <strong>ngOnChanges:</strong> Se ejecuta cuando Angular detecta cambios en las propiedades de entrada (@Input) del componente.
+      </p>
+      <div class="control-panel">
+        <p>Modifica los valores para ver OnChanges en acción:</p>
+        <button (click)="updatePerson()">Actualizar valores</button>
+      </div>
+      <app-on-changes [name]="personName" [age]="personAge"></app-on-changes>
+    </div>
+
+    <div *ngIf="activeTab === 'after-content'">
+      <h2>AfterContentInit y AfterContentChecked</h2>
+      <p>
+        <strong>ngAfterContentInit:</strong> Se ejecuta una vez después de que Angular proyecta contenido externo en la vista del componente.
+        <br>
+        <strong>ngAfterContentChecked:</strong> Se ejecuta después de cada verificación del contenido proyectado.
+      </p>
+      <app-after-content>
+        <app-content-child></app-content-child>
+      </app-after-content>
+    </div>
+
+    <div *ngIf="activeTab === 'after-view'">
+      <h2>AfterViewInit y AfterViewChecked</h2>
+      <p>
+        <strong>ngAfterViewInit:</strong> Se ejecuta una vez después de que Angular inicializa las vistas del componente y sus hijos.
+        <br>
+        <strong>ngAfterViewChecked:</strong> Se ejecuta después de cada verificación de las vistas del componente y sus hijos.
+      </p>
+      <app-after-view></app-after-view>
+    </div>
+  </main>
+</div>
+
+<style>
+  .app-container {
+    font-family: Arial, sans-serif;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .tab-navigation ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .tab-navigation li {
+    flex: 1;
+  }
+
+  .tab-navigation button {
+    width: 100%;
+    padding: 15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+  }
+
+  .tab-navigation li.active button {
+    background-color: #3f51b5;
+    color: white;
+    font-weight: bold;
+  }
+
+  .tab-navigation button:hover:not(:disabled) {
+    background-color: #e0e0e0;
+  }
+
+  .content {
+    background-color: #fafafa;
+    border-radius: 5px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  .control-panel {
+    background-color: #f0f0f0;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .control-panel button {
+    background-color: #3f51b5;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .lifecycle-demo {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: white;
+  }
+</style>
+
+
+<router-outlet />

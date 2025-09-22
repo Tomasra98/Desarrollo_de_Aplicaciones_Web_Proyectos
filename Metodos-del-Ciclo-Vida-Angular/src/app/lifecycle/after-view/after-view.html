@@ -1,0 +1,22 @@
+<div class="lifecycle-demo">
+  <h2>Ejemplo de ngAfterViewInit y ngAfterViewChecked</h2>
+  <p>Este componente demuestra los métodos que se ejecutan después de la inicialización de la vista</p>
+  
+  <div class="view-wrapper">
+    <label for="textInput">Cambia este texto para ver el efecto en el ciclo de vida:</label>
+    <input #textInput id="textInput" [(ngModel)]="text" (ngModelChange)="onTextChange()" />
+    <button (click)="focusInput()">Enfocar input</button>
+  </div>
+  
+  <p>Texto actual: <strong>{{ text }}</strong></p>
+  
+  <div class="logs">
+    <h3>Registro de eventos del ciclo de vida:</h3>
+    <p>Número de veces que se verificó la vista: {{ viewChecks }}</p>
+    <ul>
+      <li *ngFor="let log of viewLogs">{{ log }}</li>
+    </ul>
+  </div>
+  
+  <p>Revisa la consola para ver los logs detallados.</p>
+</div>

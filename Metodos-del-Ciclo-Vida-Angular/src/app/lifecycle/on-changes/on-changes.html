@@ -1,0 +1,17 @@
+<div class="lifecycle-demo">
+  <h2>Ejemplo de ngOnChanges</h2>
+  <p>Este componente demuestra el método ngOnChanges() para detectar cambios en los @Input()</p>
+  
+  <p>Nombre actual: <strong>{{ name || 'No definido' }}</strong></p>
+  <p>Edad actual: <strong>{{ age || 0 }}</strong></p>
+  
+  <div *ngIf="changeLog.length > 0">
+    <h3>Registro de Cambios:</h3>
+    <ul>
+      <li *ngFor="let change of changeLog">{{ change }}</li>
+    </ul>
+    <button (click)="resetLog()">Limpiar registro</button>
+  </div>
+  
+  <p>Revisa la consola para ver los logs detallados.</p>
+</div>

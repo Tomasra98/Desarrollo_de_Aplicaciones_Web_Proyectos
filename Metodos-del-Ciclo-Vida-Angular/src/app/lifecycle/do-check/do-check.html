@@ -1,0 +1,25 @@
+<div class="lifecycle-demo">
+  <h2>Ejemplo de ngDoCheck</h2>
+  <p>Este componente demuestra el método ngDoCheck() para detectar cambios</p>
+  
+  <div class="form-group">
+    <label>Nombre:</label>
+    <input type="text" [(ngModel)]="user.name" />
+  </div>
+  
+  <div class="form-group">
+    <label>Email:</label>
+    <input type="email" [(ngModel)]="user.email" />
+  </div>
+  
+  <button (click)="reset()">Reiniciar</button>
+  
+  <div *ngIf="changeDetected">
+    <h3>Cambios detectados!</h3>
+    <ul>
+      <li *ngFor="let change of changeLog">{{ change }}</li>
+    </ul>
+  </div>
+  
+  <p>Revisa la consola para ver los logs detallados.</p>
+</div>
